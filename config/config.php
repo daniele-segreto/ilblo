@@ -39,9 +39,11 @@ if (DEVELOPMENT_MODE) {
     error_reporting(0);
 }
 
-// Definizione del percorso base dell'applicazione
-// NOTA: Utilizziamo il percorso relativo per la portabilità locale
-define('BASE_URL', '/ilblo/');
+// Rileva automaticamente se il sito è in una sottocartella (es. /ilblo/) per garantire la portabilità locale
+$scriptPath = $_SERVER['SCRIPT_NAME'] ?? '';
+$scriptDir = str_replace('\\', '/', dirname($scriptPath));
+$baseDir = ($scriptDir === '/' || $scriptDir === '\\' || empty($scriptDir)) ? '/' : $scriptDir . '/';
+define('BASE_URL', $baseDir);
 
 // Parametri di connessione al database MySQL
 define('DB_HOST', 'localhost');
